@@ -1,0 +1,426 @@
+/* ===== Colours (light first, dark below) ===== */
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f5f6f8;
+  --text: #1d1d1f;
+  --muted: #5f6368;
+  --line: #e3e5e8;
+  --accent: #0a7cff;
+  --accent-dark: #0063d1;
+  --card: #ffffff;
+  --shadow: 0 20px 50px rgba(20, 30, 60, 0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a;
+    --bg-soft: #1e1f23;
+    --text: #ececf0;
+    --muted: #a0a3ab;
+    --line: #2e3036;
+    --accent: #3d8bff;
+    --accent-dark: #2f74db;
+    --card: #222328;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ===== Basics ===== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0 0 12px 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* The page content is never wider than this */
+.wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.narrow {
+  max-width: 760px;
+}
+
+.center {
+  text-align: center;
+}
+
+/* ===== Buttons ===== */
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 600;
+}
+
+.button:hover {
+  background: var(--accent-dark);
+  text-decoration: none;
+}
+
+.button.small {
+  padding: 6px 14px;
+  font-size: 15px;
+}
+
+.button.big {
+  padding: 14px 26px;
+  font-size: 18px;
+}
+
+.button.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.button.ghost:hover {
+  background: var(--bg-soft);
+}
+
+/* ===== Top bar ===== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.topnav a {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.topnav a.button {
+  color: #ffffff;
+}
+
+/* ===== Hero ===== */
+.hero {
+  padding: 72px 0 40px 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 52px;
+  letter-spacing: -1px;
+}
+
+.lead {
+  max-width: 720px;
+  margin: 18px auto 28px auto;
+  font-size: 20px;
+  color: var(--muted);
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-note {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 14px;
+}
+
+.hero-shot img {
+  margin: 48px auto 0 auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+/* Row of database names under the screenshot */
+.databases {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.databases span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ===== Cards ===== */
+.reasons,
+.more {
+  padding: 56px 0;
+  background: var(--bg-soft);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.card h3 {
+  font-size: 19px;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.more h2 {
+  font-size: 34px;
+  margin-bottom: 32px;
+}
+
+/* ===== Feature sections ===== */
+.features {
+  padding: 40px 0;
+}
+
+.feature {
+  padding: 56px 0;
+}
+
+/* Heading and text centred above a full-width screenshot */
+.feature-text {
+  max-width: 720px;
+  margin: 0 auto 32px auto;
+  text-align: center;
+}
+
+.feature h2 {
+  font-size: 32px;
+}
+
+.feature p {
+  color: var(--muted);
+}
+
+.feature-shot img {
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.ticks {
+  display: inline-block;
+  text-align: left;
+  padding-left: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+.ticks li {
+  padding-left: 28px;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.ticks li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.safety {
+  padding: 16px 0 40px 0;
+}
+
+/* ===== FAQ ===== */
+.faq {
+  padding: 64px 0;
+}
+
+.faq h2 {
+  font-size: 34px;
+  margin-bottom: 24px;
+}
+
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+details p {
+  color: var(--muted);
+  margin: 10px 0 0 0;
+}
+
+/* ===== Download ===== */
+.download {
+  padding: 64px 0 80px 0;
+  background: var(--bg-soft);
+}
+
+.download img {
+  margin: 0 auto 16px auto;
+}
+
+.download h2 {
+  font-size: 36px;
+}
+
+.version-line {
+  color: var(--muted);
+}
+
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.download-card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  color: var(--text);
+}
+
+.download-card:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.download-card b {
+  display: block;
+  font-size: 19px;
+}
+
+.download-card span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* The card for the visitor's own system */
+.download-card.yours {
+  border: 2px solid var(--accent);
+}
+
+.small-print {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ===== Footer ===== */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ===== Small screens (phones and narrow windows) ===== */
+@media (max-width: 860px) {
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .hero h1 br {
+    display: none;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .download-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Only the Download button stays in the top bar */
+  .topnav a:not(.button) {
+    display: none;
+  }
+}

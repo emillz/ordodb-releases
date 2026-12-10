@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OrdoDB: a fast, friendly database client</title>
+  <meta name="description" content="OrdoDB is a free database client for MySQL, MariaDB, PostgreSQL, SQLite, SQL Server and more. Fast with big tables, safe on production, with backups and sync built in. For Mac, Windows and Linux.">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- What link previews (Slack, X, LinkedIn, iMessage) show -->
+  <meta property="og:title" content="OrdoDB: a fast, friendly database client">
+  <meta property="og:description" content="Free database client for MySQL, PostgreSQL, SQLite, SQL Server and more. Fast with big tables, safe on production.">
+  <meta property="og:image" content="https://emillz.github.io/ordodb-releases/screenshots/light-2-table-data.png">
+  <meta property="og:url" content="https://emillz.github.io/ordodb-releases/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#">
+        <img src="icon.png" alt="" width="32" height="32">
+        <span>OrdoDB</span>
+      </a>
+      <nav class="topnav">
+        <a href="#features">Features</a>
+        <a href="#safety">Safety</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/emillz/ordodb-releases">GitHub</a>
+        <a class="button small" href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <h1>The database client that keeps you<br>safe on production</h1>
+      <p class="lead">
+        OrdoDB is a fast, friendly app for MySQL, MariaDB, PostgreSQL, SQLite,
+        SQL Server and more. Browse huge tables, edit data like a spreadsheet,
+        and never wonder which database you are about to change.
+      </p>
+      <div class="hero-buttons">
+        <a class="button big download-main" href="https://github.com/emillz/ordodb-releases/releases/latest">Download OrdoDB</a>
+        <a class="button big ghost" href="#features">See what it does</a>
+      </div>
+      <p class="hero-note"><span class="download-note">Free for Mac, Windows and Linux.</span> No account needed.</p>
+
+      <picture class="hero-shot">
+        <source media="(prefers-color-scheme: dark)" srcset="screenshots/dark-2-table-data.png">
+        <img src="screenshots/light-2-table-data.png" alt="OrdoDB showing a table with 48,000 orders" width="1600" height="1000">
+      </picture>
+
+      <p class="databases">
+        <span>MySQL</span><span>MariaDB</span><span>PostgreSQL</span><span>SQLite</span>
+        <span>SQL Server</span><span>DuckDB</span><span>libSQL / Turso</span><span>Cloudflare D1</span>
+        <span>CockroachDB</span><span>Redshift</span><span>SingleStore</span><span>Greenplum</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Five reasons ===== -->
+  <section class="reasons">
+    <div class="wrap grid-3">
+      <div class="card">
+        <h3>Fast with big tables</h3>
+        <p>Scroll through hundreds of thousands of rows. Saving a change updates only the rows you touched, not the whole table.</p>
+      </div>
+      <div class="card">
+        <h3>Safe on production</h3>
+        <p>Production connections turn red, ask before risky changes, can be made read-only, and keep an undo copy of what you change.</p>
+      </div>
+      <div class="card">
+        <h3>Backups and sync built in</h3>
+        <p>Schedule backups to a folder, SFTP or S3, or copy a live database to your laptop every night. No scripts.</p>
+      </div>
+      <div class="card">
+        <h3>All your databases</h3>
+        <p>Twelve database types in one app, with SSH tunnels, SSL and several databases open side by side.</p>
+      </div>
+      <div class="card">
+        <h3>Private and offline</h3>
+        <p>No account, no sign-up, no tracking. Passwords are encrypted by your system's own keychain.</p>
+      </div>
+      <div class="card">
+        <h3>Free</h3>
+        <p>Download it and use it. Updates install themselves.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Feature sections (picture on one side, text on the other) ===== -->
+  <section id="features" class="features">
+    <div class="wrap">
+
+      <div class="feature">
+        <div class="feature-text">
+          <h2>Edit data like a spreadsheet</h2>
+          <p>Double-click a cell to change it. Add and duplicate rows, set a value back to NULL or its default, and follow foreign keys with one click.</p>
+          <p>Changes stay highlighted until you press <b>Commit</b>, and you can read the exact SQL before it runs.</p>
+        </div>
+        <picture class="feature-shot">
+          <source media="(prefers-color-scheme: dark)" srcset="screenshots/dark-3-editing.png">
+          <img src="screenshots/light-3-editing.png" alt="Two changed cells highlighted before commit" loading="lazy" width="1600" height="1000">
+        </picture>
+      </div>
+
+      <div class="feature">
+        <div class="feature-text">
+          <h2>Write SQL, then chart it</h2>
+          <p>A SQL editor with highlighting, autocomplete of tables and columns, formatting, Explain, saved queries and history.</p>
+          <p>Export any result, or turn it into a chart in one click. Need help? <b>Ask AI</b>, powered by Claude, can write or explain a query using your own API key.</p>
+        </div>
+        <picture class="feature-shot">
+          <source media="(prefers-color-scheme: dark)" srcset="screenshots/dark-5b-chart.png">
+          <img src="screenshots/light-5b-chart.png" alt="A query result shown as a bar chart" loading="lazy" width="1600" height="1000">
+        </picture>
+      </div>
+
+      <div class="feature">
+        <div class="feature-text">
+          <h2>Change structure without ALTER TABLE</h2>
+          <p>Add, edit and move columns, indexes and foreign keys from a simple form.</p>
+          <p>If the database refuses a change, OrdoDB explains why in plain English and keeps the form open so you can fix it.</p>
+        </div>
+        <picture class="feature-shot">
+          <source media="(prefers-color-scheme: dark)" srcset="screenshots/dark-4-structure.png">
+          <img src="screenshots/light-4-structure.png" alt="Columns, indexes and foreign keys of a table" loading="lazy" width="1600" height="1000">
+        </picture>
+      </div>
+
+      <div class="feature">
+        <div class="feature-text">
+          <h2>See how everything connects</h2>
+          <p>A relationship diagram of every table, drawn for you. Drag tables around, zoom in, and save it as an SVG for your docs.</p>
+        </div>
+        <picture class="feature-shot">
+          <source media="(prefers-color-scheme: dark)" srcset="screenshots/dark-6-diagram.png">
+          <img src="screenshots/light-6-diagram.png" alt="Relationship diagram of a shop database" loading="lazy" width="1600" height="1000">
+        </picture>
+      </div>
+
+      <div class="feature">
+        <div class="feature-text">
+          <h2>Watch your server live</h2>
+          <p>Queries per second, connections, network traffic, the biggest tables and what is running right now, updated every few seconds.</p>
+        </div>
+        <picture class="feature-shot">
+          <source media="(prefers-color-scheme: dark)" srcset="screenshots/dark-7-dashboard.png">
+          <img src="screenshots/light-7-dashboard.png" alt="Live server activity dashboard" loading="lazy" width="1600" height="1000">
+        </picture>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== Safety ===== -->
+  <section id="safety" class="safety">
+    <div class="wrap feature">
+      <div class="feature-text">
+        <h2>Always know where you are</h2>
+        <p>Label every connection Local, Staging or Production. Production gets a red bar across the window, so you never mix them up.</p>
+        <ul class="ticks">
+          <li><b>Confirm mode</b> shows the SQL before every write.</li>
+          <li><b>Read-only mode</b> blocks writes completely.</li>
+          <li><b>Undo copies</b> keep the old rows, so a wrong UPDATE or DELETE can be put back.</li>
+        </ul>
+      </div>
+      <picture class="feature-shot">
+        <source media="(prefers-color-scheme: dark)" srcset="screenshots/dark-1-connections.png">
+        <img src="screenshots/light-1-connections.png" alt="Connections grouped and labelled Local, Staging and Production" loading="lazy" width="1600" height="1000">
+      </picture>
+    </div>
+  </section>
+
+  <!-- ===== Everything else ===== -->
+  <section class="more">
+    <div class="wrap">
+      <h2 class="center">And plenty more</h2>
+      <div class="grid-3">
+        <div class="card small-card">
+          <h3>Import and export</h3>
+          <p>CSV, TSV, JSON, Excel, SQL, XML, HTML and Markdown, for one table or many at once.</p>
+        </div>
+        <div class="card small-card">
+          <h3>Bring your connections</h3>
+          <p>Import them from TablePlus, Sequel Ace, Sequel Pro, Beekeeper Studio, DBeaver, MySQL Workbench, Navicat and HeidiSQL.</p>
+        </div>
+        <div class="card small-card">
+          <h3>Schema compare</h3>
+          <p>See how two databases differ in structure and get the SQL that makes them match.</p>
+        </div>
+        <div class="card small-card">
+          <h3>Many tables at once</h3>
+          <p>Select tables with Shift + ↑/↓ to open, export, copy, empty or delete them together.</p>
+        </div>
+        <div class="card small-card">
+          <h3>Off-site backups</h3>
+          <p>Send backups to SFTP, Amazon S3, Cloudflare R2, Backblaze B2 and more, keep the newest few, and check they are complete.</p>
+        </div>
+        <div class="card small-card">
+          <h3>Light and dark</h3>
+          <p>Follows your system, or pick one. Keyboard shortcuts for everything you do often.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="faq">
+    <div class="wrap narrow">
+      <h2 class="center">Questions</h2>
+
+      <details>
+        <summary>Is OrdoDB free?</summary>
+        <p>Yes. Download it and use it, with no account and no time limit.</p>
+      </details>
+
+      <details>
+        <summary>Does OrdoDB send my data anywhere?</summary>
+        <p>No. OrdoDB talks only to the databases you connect to. There is no tracking and no account. It only contacts GitHub to check for new versions, and Anthropic (Claude) if you choose to use Ask AI with your own key.</p>
+      </details>
+
+      <details>
+        <summary>Where are my passwords kept?</summary>
+        <p>On your computer, encrypted by your system: the macOS Keychain, or Windows' and Linux's own secure storage.</p>
+      </details>
+
+      <details>
+        <summary>My Mac says it "cannot check OrdoDB for malicious software".</summary>
+        <p>That is because OrdoDB is not yet signed with an Apple Developer ID. The app is not damaged. Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You only need to do this once per version. <a href="https://github.com/emillz/ordodb-releases#installing">Step-by-step help for every macOS version</a>.</p>
+      </details>
+
+      <details>
+        <summary>Which systems does it run on?</summary>
+        <p>macOS (Intel and Apple Silicon), Windows 10 and 11 (64-bit), and Linux (AppImage for any distribution, or a .deb for Debian and Ubuntu).</p>
+      </details>
+
+      <details>
+        <summary>I found a bug or want a feature.</summary>
+        <p>Please <a href="https://github.com/emillz/ordodb-releases/issues">open an issue on GitHub</a> with your OrdoDB version and what happened.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== Download ===== -->
+  <section id="download" class="download">
+    <div class="wrap center">
+      <img src="icon.png" alt="" width="96" height="96">
+      <h2>Download OrdoDB</h2>
+      <p class="version-line">Free for Mac, Windows and Linux.</p>
+      <div class="download-grid">
+        <a class="download-card" id="dl-mac" href="https://github.com/emillz/ordodb-releases/releases/latest">
+          <b>Mac</b><span>Intel and Apple Silicon · .dmg</span>
+        </a>
+        <a class="download-card" id="dl-windows" href="https://github.com/emillz/ordodb-releases/releases/latest">
+          <b>Windows</b><span>Windows 10 and 11 · setup .exe</span>
+        </a>
+        <a class="download-card" id="dl-appimage" href="https://github.com/emillz/ordodb-releases/releases/latest">
+          <b>Linux</b><span>Any distribution · AppImage</span>
+        </a>
+        <a class="download-card" id="dl-deb" href="https://github.com/emillz/ordodb-releases/releases/latest">
+          <b>Debian / Ubuntu</b><span>.deb package</span>
+        </a>
+      </div>
+      <p class="small-print">
+        <a href="https://github.com/emillz/ordodb-releases#installing">Installing help</a> ·
+        <a href="https://github.com/emillz/ordodb-releases/releases">All versions and release notes</a>
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 OrdoDB</span>
+      <span>
+        <a href="https://github.com/emillz/ordodb-releases">GitHub</a> ·
+        <a href="https://github.com/emillz/ordodb-releases/issues">Report a problem</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="download.js"></script>
+</body>
+</html>
