@@ -142,6 +142,13 @@ Get the newest version from the
 
 ### Installing
 
+- **Mac with Homebrew:**
+  ```
+  brew tap emillz/ordodb
+  brew trust emillz/ordodb
+  brew install --cask ordodb
+  ```
+  The first time you open it, follow the Mac steps below.
 - **Mac:** open the `.dmg` and drag OrdoDB into Applications, then open it.
   The first time, macOS says *"OrdoDB" can't be opened because Apple cannot
   check it for malicious software* and will not open it. This is because

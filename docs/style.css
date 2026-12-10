@@ -388,6 +388,16 @@ details p {
   color: var(--muted);
 }
 
+/* The Homebrew command */
+.small-print code {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+
 /* ===== Footer ===== */
 .footer {
   border-top: 1px solid var(--line);
