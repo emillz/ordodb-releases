@@ -1,0 +1,39 @@
+name: Report a problem
+description: Something in OrdoDB does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: OrdoDB version
+      description: Shown in OrdoDB → About OrdoDB
+      placeholder: "1.2.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Computer
+      options:
+        - Mac
+        - Windows
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: database
+    attributes:
+      label: Database and version
+      placeholder: "MySQL 8.0, PostgreSQL 16, SQLite …"
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message or screenshot
+      description: Please remove passwords, host names and private data first.

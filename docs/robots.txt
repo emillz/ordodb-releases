@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://emillz.github.io/ordodb-releases/sitemap.xml

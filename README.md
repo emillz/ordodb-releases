@@ -19,10 +19,9 @@
   <a href="https://github.com/emillz/ordodb-releases/issues">Report a problem</a>
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="screenshots/dark-2-table-data.png">
-  <img src="screenshots/light-2-table-data.png" alt="Browsing a 48,000-row table in OrdoDB" width="100%">
-</picture>
+<img src="media/ordodb-demo.webp" alt="OrdoDB tour: browsing 48,000 orders, editing, the production warning and a chart" width="100%">
+
+<p align="center"><a href="https://emillz.github.io/ordodb-releases/media/ordodb-demo.mp4">Watch the full-size video</a></p>
 
 ## Why OrdoDB
 

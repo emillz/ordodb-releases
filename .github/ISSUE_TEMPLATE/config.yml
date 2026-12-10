@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/emillz/ordodb-releases/discussions
+    about: Ask how to do something, share tips, or talk about ideas.

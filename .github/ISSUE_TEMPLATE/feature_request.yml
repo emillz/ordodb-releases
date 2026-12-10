@@ -1,0 +1,19 @@
+name: Suggest a feature
+description: An idea that would make OrdoDB better for you
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the task or problem, not only the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could OrdoDB help?
+  - type: input
+    id: other-apps
+    attributes:
+      label: Does another app do this well?

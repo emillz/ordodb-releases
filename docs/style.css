@@ -188,6 +188,16 @@ img {
   margin-top: 14px;
 }
 
+.hero-shot video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 48px auto 0 auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
 .hero-shot img {
   margin: 48px auto 0 auto;
   border-radius: 12px;
@@ -433,4 +443,58 @@ details p {
   .topnav a:not(.button) {
     display: none;
   }
+}
+
+/* ===== Comparison pages ===== */
+.compare {
+  padding: 56px 0 72px 0;
+}
+
+.compare h1 {
+  font-size: 42px;
+  letter-spacing: -0.5px;
+}
+
+.compare h2 {
+  font-size: 26px;
+  margin-top: 40px;
+}
+
+.compare p {
+  color: var(--muted);
+}
+
+.lead.left {
+  margin-left: 0;
+  text-align: left;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 28px 0 8px 0;
+  font-size: 16px;
+}
+
+.compare-table th,
+.compare-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.compare-table th {
+  font-size: 15px;
+}
+
+/* The OrdoDB column stands out a little */
+.compare-table td:nth-child(2),
+.compare-table th:nth-child(2) {
+  background: var(--bg-soft);
+  font-weight: 600;
+}
+
+.cta {
+  margin-top: 40px;
 }

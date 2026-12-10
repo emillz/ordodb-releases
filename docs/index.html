@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="stylesheet" href="style.css">
+  <link rel="canonical" href="https://emillz.github.io/ordodb-releases/">
 </head>
 <body>
 
@@ -51,10 +52,11 @@
       </div>
       <p class="hero-note"><span class="download-note">Free for Mac, Windows and Linux.</span> No account needed.</p>
 
-      <picture class="hero-shot">
-        <source media="(prefers-color-scheme: dark)" srcset="screenshots/dark-2-table-data.png">
-        <img src="screenshots/light-2-table-data.png" alt="OrdoDB showing a table with 48,000 orders" width="1600" height="1000">
-      </picture>
+      <!-- A 40-second tour, silent and looping; the screenshot shows while it loads -->
+      <div class="hero-shot">
+        <video src="media/ordodb-demo.mp4" poster="screenshots/light-2-table-data.png" autoplay muted loop playsinline width="1440" height="900"
+               aria-label="OrdoDB tour: browsing 48,000 orders, editing, the production warning and a chart"></video>
+      </div>
 
       <p class="databases">
         <span>MySQL</span><span>MariaDB</span><span>PostgreSQL</span><span>SQLite</span>
@@ -283,7 +285,9 @@
       <span>© 2026 OrdoDB</span>
       <span>
         <a href="https://github.com/emillz/ordodb-releases">GitHub</a> ·
-        <a href="https://github.com/emillz/ordodb-releases/issues">Report a problem</a>
+        <a href="https://github.com/emillz/ordodb-releases/issues">Report a problem</a> ·
+        <a href="tableplus-alternative.html">TablePlus alternative</a> ·
+        <a href="sequel-ace-alternative.html">Sequel Ace alternative</a>
       </span>
     </div>
   </footer>
