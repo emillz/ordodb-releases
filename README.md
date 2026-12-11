@@ -21,7 +21,7 @@
 
 <img src="media/ordodb-demo.webp" alt="OrdoDB tour: browsing 48,000 orders, editing, the production warning and a chart" width="100%">
 
-<p align="center"><a href="https://emillz.github.io/ordodb-releases/media/ordodb-demo.mp4">Watch the full-size video</a></p>
+<p align="center"><a href="https://ordodb.app/media/ordodb-demo.mp4">Watch the full-size video</a></p>
 
 ## Why OrdoDB
 
