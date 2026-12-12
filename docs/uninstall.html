@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uninstall OrdoDB</title>
+  <meta name="description" content="How to completely remove OrdoDB from macOS, Windows and Linux.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="canonical" href="https://ordodb.app/uninstall">
+</head>
+<body>
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./">
+        <img src="icon.png" alt="" width="32" height="32">
+        <span>OrdoDB</span>
+      </a>
+      <nav class="topnav">
+        <a href="./#features">Features</a>
+        <a href="./#safety">Safety</a>
+        <a href="./#faq">FAQ</a>
+        <a href="https://github.com/emillz/ordodb-releases">GitHub</a>
+        <a class="button small" href="./#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== How to uninstall ===== -->
+  <section class="compare">
+    <div class="wrap narrow">
+      <h1>Uninstall OrdoDB</h1>
+      <p class="lead left">
+        OrdoDB installs only itself, so removing it takes a minute.
+        Quit OrdoDB first, then follow the steps for your system.
+      </p>
+
+      <h2>macOS</h2>
+      <p>
+        1. Open the <b>Applications</b> folder in Finder and drag
+        <b>OrdoDB</b> to the Trash.<br>
+        2. To also remove your saved connections and settings, choose
+        <b>Go → Go to Folder…</b> in Finder, enter
+        <code>~/Library/Application Support/OrdoDB</code>, and move that
+        folder to the Trash.<br>
+        3. Empty the Trash.
+      </p>
+      <p>
+        If you installed with Homebrew, run
+        <code>brew uninstall --cask ordodb</code> instead of step 1.
+      </p>
+
+      <h2>Windows</h2>
+      <p>
+        1. Open <b>Settings → Apps → Installed apps</b> (on Windows 10:
+        <b>Settings → Apps → Apps &amp; features</b>).<br>
+        2. Find <b>OrdoDB</b>, click it (or its <b>⋯</b> menu) and choose
+        <b>Uninstall</b>.<br>
+        3. To also remove your saved connections and settings, press
+        <b>Windows + R</b>, enter <code>%APPDATA%\OrdoDB</code>, and delete
+        that folder.
+      </p>
+      <p>
+        If you installed with winget, you can run
+        <code>winget uninstall GreatCompanion.OrdoDB</code> instead.
+      </p>
+
+      <h2>Linux</h2>
+      <p>
+        <b>AppImage:</b> delete the OrdoDB <code>.AppImage</code> file.<br>
+        <b>.deb package:</b> run <code>sudo apt remove ordodb</code>.<br>
+        To also remove your saved connections and settings, delete the
+        <code>~/.config/OrdoDB</code> folder.
+      </p>
+
+      <h2>Need help?</h2>
+      <p>
+        Email <a href="mailto:erasmusmills@gmail.com">erasmusmills@gmail.com</a>
+        or <a href="https://github.com/emillz/ordodb-releases/issues">open an issue on GitHub</a>.
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 OrdoDB · Published by Erasmus Lamptey Mills</span>
+      <span>
+        <a href="https://github.com/emillz/ordodb-releases">GitHub</a> ·
+        <a href="https://github.com/emillz/ordodb-releases/issues">Report a problem</a> ·
+        <a href="privacy">Privacy</a> ·
+        <a href="terms">Terms</a> ·
+        <a href="uninstall">Uninstall</a> ·
+        <a href="donate">Donate</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
