@@ -1,0 +1,196 @@
+# Builds OrdoDB and publishes a release — run from THIS public repository so
+# the GitHub Actions minutes are free (the private source repo has a spending
+# limit). It checks out the private emillz/ordodb source at a version tag,
+# builds for Mac, Windows and Linux, uploads the installers here, publishes
+# the release, and points the Homebrew tap at the new version.
+#
+# How to start a release:
+#   1. In the private ordodb repo, tag the version as usual:
+#        git tag v1.2.9 && git push origin v1.2.9
+#   2. Start this workflow, either way:
+#        - Actions tab > "Build and publish a release" > Run workflow,
+#          and type the tag (for example v1.2.9); or
+#        - push the same tag to THIS repo:
+#            git push <this-repo-remote> v1.2.9
+#
+# One-time setup — add this secret here (Settings > Secrets and variables >
+# Actions):
+#   RELEASES_TOKEN  - a fine-grained GitHub token with:
+#       - emillz/ordodb            Contents: Read   (to read the source)
+#       - emillz/ordodb-releases   Contents: Read and write  (to publish)
+#       - emillz/homebrew-ordodb   Contents: Read and write  (to update brew)
+#
+# Mac/Windows code signing is optional and off until certificates are added
+# as secrets (same names as the private repo's workflow).
+
+name: Build and publish a release
+
+on:
+  # Start by hand from the Actions tab, giving the version tag to build
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Version tag in emillz/ordodb to build (for example v1.2.9)'
+        required: true
+  # Or start by pushing that same tag to this repository
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+# The tag to build: the typed input when started by hand, otherwise the tag
+# that was pushed to this repository.
+env:
+  BUILD_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+
+jobs:
+  build:
+    strategy:
+      # One platform failing does not stop the others
+      fail-fast: false
+      matrix:
+        include:
+          # Intel Mac machines: GitHub's Apple Silicon ones are often too
+          # busy. The build still makes a universal app (Intel + Apple Silicon).
+          - os: macos-15-intel
+            script: release:mac
+          - os: windows-latest
+            script: release:win
+          - os: ubuntu-latest
+            script: release:linux
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Check that the token is set
+        env:
+          TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        shell: bash
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::The RELEASES_TOKEN secret is missing. See the top of this workflow file."
+            exit 1
+          fi
+
+      - name: Get the private source code at the version tag
+        uses: actions/checkout@v5
+        with:
+          repository: emillz/ordodb
+          ref: ${{ env.BUILD_TAG }}
+          token: ${{ secrets.RELEASES_TOKEN }}
+
+      - name: Install Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Run the tests
+        if: runner.os == 'Linux'
+        run: npm test
+
+      - name: Build and upload to ordodb-releases
+        run: npm run ${{ matrix.script }}
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          CSC_LINK: ${{ secrets.MAC_CERTIFICATE }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+
+  # When all three builds have uploaded their files, publish the draft so
+  # users (and the app's update check) can see it.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the private source code at the version tag
+        uses: actions/checkout@v5
+        with:
+          repository: emillz/ordodb
+          ref: ${{ env.BUILD_TAG }}
+          token: ${{ secrets.RELEASES_TOKEN }}
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          cat > notes.md <<NOTES
+          Download the file for your system below. Installation steps are in the
+          [README](https://github.com/emillz/ordodb-releases#installing).
+
+          | System | File |
+          |---|---|
+          | Mac (Intel and Apple Silicon) | \`OrdoDB-$VERSION-mac-universal.dmg\` |
+          | Windows 10 / 11 | \`OrdoDB-$VERSION-windows-setup.exe\` |
+          | Linux | the \`.AppImage\` file (or the \`.deb\` for Debian / Ubuntu) |
+          NOTES
+          gh release edit "v$VERSION" --repo emillz/ordodb-releases --draft=false --latest --title "OrdoDB $VERSION" --notes-file notes.md
+
+  # Points the Homebrew tap at the new version, so "brew install --cask ordodb"
+  # gets it. Runs after publishing; if it fails the release is still out and
+  # the tap can be updated by hand.
+  homebrew:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the private source code at the version tag
+        uses: actions/checkout@v5
+        with:
+          repository: emillz/ordodb
+          ref: ${{ env.BUILD_TAG }}
+          token: ${{ secrets.RELEASES_TOKEN }}
+
+      - name: Update the Homebrew cask
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+
+          # The checksum GitHub worked out for the Mac .dmg ("sha256:abc...").
+          # Asked a few times, in case GitHub has not finished working it out.
+          DIGEST=""
+          for attempt in 1 2 3 4 5 6; do
+            DIGEST=$(gh api "repos/emillz/ordodb-releases/releases/tags/v$VERSION" \
+              --jq '.assets[] | select(.name | endswith("-mac-universal.dmg")) | .digest')
+            if [ -n "$DIGEST" ] && [ "$DIGEST" != "null" ]; then
+              break
+            fi
+            sleep 20
+          done
+          if [ -z "$DIGEST" ] || [ "$DIGEST" = "null" ]; then
+            echo "::error::No checksum found for the Mac .dmg of v$VERSION."
+            exit 1
+          fi
+          SHA256=${DIGEST#sha256:}
+          echo "Version $VERSION, sha256 $SHA256"
+
+          # Read the cask as it is now (its "sha" is needed to replace it)
+          gh api repos/emillz/homebrew-ordodb/contents/Casks/ordodb.rb > current.json
+          FILE_SHA=$(jq -r .sha current.json)
+          jq -r .content current.json | base64 --decode > ordodb.rb
+
+          # Put in the new version and checksum
+          sed -i -E "s/^  version \".*\"/  version \"$VERSION\"/" ordodb.rb
+          sed -i -E "s/^  sha256 \".*\"/  sha256 \"$SHA256\"/" ordodb.rb
+          grep -E '^  (version|sha256) ' ordodb.rb
+
+          # Nothing to do if the tap already has this version
+          if cmp -s ordodb.rb <(jq -r .content current.json | base64 --decode); then
+            echo "The tap already has OrdoDB $VERSION."
+            exit 0
+          fi
+
+          # Save it back to the tap as one commit
+          NEW_CONTENT=$(base64 -w 0 ordodb.rb)
+          gh api --method PUT repos/emillz/homebrew-ordodb/contents/Casks/ordodb.rb \
+            -f message="OrdoDB cask $VERSION" \
+            -f content="$NEW_CONTENT" \
+            -f sha="$FILE_SHA" \
+            --jq '.commit.html_url'
