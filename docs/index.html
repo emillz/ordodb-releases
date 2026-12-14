@@ -17,6 +17,45 @@
 
   <link rel="stylesheet" href="style.css">
   <link rel="canonical" href="https://ordodb.app/">
+
+  <!-- Structured data for search engines. It tells Google that "OrdoDB" is the
+       name of this website and of a free desktop app, so it is treated as a real
+       product name and not as a typo of a similar word. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://ordodb.app/#website",
+        "url": "https://ordodb.app/",
+        "name": "OrdoDB",
+        "alternateName": ["Ordo DB", "ordodb.app"]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://ordodb.app/#app",
+        "name": "OrdoDB",
+        "alternateName": "Ordo DB",
+        "url": "https://ordodb.app/",
+        "description": "OrdoDB is a free database client for MySQL, MariaDB, PostgreSQL, SQLite, SQL Server and more. Fast with big tables, safe on production, with backups and sync built in.",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Database client",
+        "operatingSystem": "macOS, Windows, Linux",
+        "image": "https://ordodb.app/icon.png",
+        "screenshot": "https://ordodb.app/screenshots/light-2-table-data.png",
+        "downloadUrl": "https://github.com/emillz/ordodb-releases/releases/latest",
+        "softwareVersion": "1.2.10",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "sameAs": ["https://github.com/emillz/ordodb-releases"]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
