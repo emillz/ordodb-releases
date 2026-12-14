@@ -1,10 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ordodb.app/</loc><lastmod>2026-12-10</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://ordodb.app/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://ordodb.app/tableplus-alternative</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://ordodb.app/sequel-ace-alternative</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://ordodb.app/donate</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://ordodb.app/privacy</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://ordodb.app/terms</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://ordodb.app/uninstall</loc><lastmod>2026-12-12</lastmod></url>
+  <url>
+    <loc>https://ordodb.app/video</loc>
+    <lastmod>2026-12-14</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/RtnAeKEtYEY/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>OrdoDB – free database app for Mac, Windows and Linux</video:title>
+      <video:description>A 25-second look at OrdoDB, a free database client for MySQL, MariaDB, PostgreSQL, SQLite, SQL Server and more.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/RtnAeKEtYEY</video:player_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-11T14:30:25-08:00</video:publication_date>
+    </video:video>
+  </url>
 </urlset>
